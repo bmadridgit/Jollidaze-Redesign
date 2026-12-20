@@ -1,0 +1,25 @@
+@font-face {
+  font-family: "Alte Haas Grotesk";
+  src: url("../fonts/AlteHaasGroteskRegular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alte Haas Grotesk";
+  src: url("../fonts/AlteHaasGroteskBold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  background: #F5EFE5;
+  font-family: "Alte Haas Grotesk", Helvetica, Arial, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: "Marcellus", Georgia, serif;
+  font-weight: 400;
+}
