@@ -3,13 +3,202 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jollidaze</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="css/style.css">
-    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
+    <header class="hero hero--home">
+        <nav class="navbar navbar-expand-lg py-4" data-bs-theme="dark">
+            <div class="container-fluid px-5">
+                <button class="navbar-toggler ms-auto" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+                    <ul class="navbar-nav align-items-lg-center gap-lg-4">
+                        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Holiday Café</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Menu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="events.html">Pop Ups</a></li>
+                        <li class="nav-item"><a class="btn btn-rust" href="#">Order Online</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container-fluid px-5 pb-5 hero__content">
+            <h1 class="hero__title pt-5 mb-0 rise"><span>An escape from the everyday.</span></h1>
+
+            <div class="hero__bottom">
+                <p class="hero__text rise" style="--d: 0.15s">
+                    A nostalgic Christmas-themed ice cream and coffee spot in Seattle decked out in festive lights, classic holiday touches, and playful Asian-inspired drinks and sundaes.
+                </p>
+                <div class="d-flex flex-wrap gap-3 rise" style="--d: 0.3s">
+                    <a href="#" class="btn btn-cream">View Menu</a>
+                    <a href="#" class="btn btn-outline-cream">Holiday Gallery</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+        <section class="lift" id="lift">
+        <div class="lift__stage">
+           <img src="images/lantern1.svg" alt="" class="lift__lantern" style="--x: 50%; --size: 13vw; --speed: 1.0;  --rot: -4deg;">
+            <img src="images/lantern2.svg" alt="" class="lift__lantern" style="--x: 27%; --size: 8vw;  --speed: 1.3;  --rot: 6deg;">
+            <img src="images/lantern3.svg" alt="" class="lift__lantern" style="--x: 73%; --size: 9vw;  --speed: 1.15; --rot: -6deg;">
+            <img src="images/lantern1.svg" alt="" class="lift__lantern" style="--x: 14%; --size: 10vw; --speed: 1.5;  --rot: 5deg;">
+            <img src="images/lantern1.svg" alt="" class="lift__lantern" style="--x: 86%; --size: 11vw; --speed: 1.4;  --rot: -5deg;">
+            <img src="images/lantern4.svg" alt="" class="lift__lantern" style="--x: 39%; --size: 6vw;  --speed: 1.6;  --rot: 4deg;">
+            <img src="images/lantern2.svg" alt="" class="lift__lantern" style="--x: 61%; --size: 7vw;  --speed: 0.95; --rot: -3deg;">
+        </div>
+    </section>
+
+  <section class="mission">
+    <div class="container-fluid px-5">
+        <div class="row">
+            <div class="col-lg-5 ps-lg-4 order-lg-2 align-self-lg-end">
+                <h2 class="mission__title rise">Giving the International District a warm home.</h2>
+                <p class="mission__text rise" style="--d: 0.1s">
+                    The mission statement and vision behind Jollidaze is to create something positive to help people forget about the troubles in the world and remember the good times and nostalgia of their childhood Christmas memories.
+                </p>
+                <div class="rise" style="--d: 0.2s">
+                    <a href="about.html" class="btn btn-rust">About Us</a>
+                </div>
+            </div>
+
+            <div class="col-lg-6 order-lg-1 mt-5 mt-lg-0">
+                <figure class="mission__figure unveil">
+                    <img src="images/events-space.jpg" alt="Guests relaxing on a green sofa beside a wooden shelf of drinkware">
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="drinks" id="drinks">
+    <div class="container-fluid px-5">
+        <div class="drinks__rule rule"></div>
+
+        <div class="drinks__layout">
+            <div class="drinks__head">
+                <h2 class="drinks__title rise">Sharing our favorite Asian flavors.</h2>
+                <p class="drinks__text rise" style="--d: 0.1s">
+                    Jollidaze Cafe's menu blends Asian-inspired drinks, playful ice cream sundaes, and cozy brunch bites built around ube, pandan, and matcha. Seasonal specials round out the lineup with festive drinks and treats for a laid-back stop.
+                </p>
+                <div class="rise" style="--d: 0.2s">
+                    <a href="menu.html" class="btn btn-rust">View Full Menu</a>
+                </div>
+            </div>
+
+            <div class="drinks__feature">
+                <div class="drinks__photo unveil" style="--d: 0.15s">
+                    <img src="images/group-drinks.jpg" alt="Three friends toasting iced drinks under hanging lanterns">
+                </div>
+            </div>
+
+            <div class="drinks__thumbs">
+                <div class="drinks__photo unveil" style="--d: 0.15s">
+                    <img src="images/drink-specialty.jpg" alt="An iced yellow specialty drink topped with cream, in a Daze cup">
+                </div>
+                <div class="drinks__photo unveil" style="--d: 0.15s">
+                    <img src="images/drink-vietnamese-coffee.jpg" alt="An iced purple ube coffee drink in a Daze cup">
+                </div>
+                <div class="drinks__photo unveil" style="--d: 0.15s">
+                    <img src="images/drink-matcha.jpg" alt="An iced matcha drink in a Daze cup">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+    <section class="holiday" id="holiday">
+        <div class="holiday__stage">
+            <h2 class="holiday__title">
+                <span class="holiday__line"><span>During the</span></span>
+                <span class="holiday__line"><span>Holidays</span></span>
+            </h2>
+            <a href="#" class="holiday__link">See full gallery</a>
+
+            <img src="images/speakeasy-preview.jpg" alt="Shelves of garland and ornaments with a Santa-hat teddy bear"
+                class="holiday__photo" style="--l: 0%; --top: 10%; --w: 17vw; --ar: 0.9;"
+                data-fx="-40" data-fy="-30" data-rot="-10" data-start="0.15" data-drift="-24">
+
+            <img src="images/speakeasy-seating.jpg" alt="Green room with decorated trees and a blue velvet chair"
+            class="holiday__photo" style="--l: 74%; --top: 14%; --w: 26vw; --ar: 1.76;"
+            data-fx="50" data-fy="-30" data-rot="8" data-start="0.25" data-drift="16">
+
+            <img src="images/seat-decorations.jpg" alt="Miniature holiday village with cotton snow"
+                class="holiday__photo" style="--l: 7%; --top: 63%; --w: 21vw; --ar: 1.47;"
+                data-fx="-40" data-fy="50" data-rot="10" data-start="0.35" data-drift="24">
+
+            <img src="images/nutcracker.jpg" alt="Nutcracker beside a decorated tree"
+                class="holiday__photo" style="--l: 76%; --top: 73%; --w: 17vw; --ar: 1;"
+                data-fx="40" data-fy="60" data-rot="-8" data-start="0.45" data-drift="-16">
+        </div>
+    </section>
+
+    <section class="visit" id="visit-scene">
+    <div class="visit__stage">
+
+        <div class="visit__content container-fluid px-5">
+            <div class="row">
+                <div class="col-lg-5">
+                    <h2 class="visit__title">Find us.</h2>
+
+                    <p class="visit__intro">
+                        We’re located in the heart of Seattle’s Chinatown International District, a short walk from the light rail station and the Chinatown Gate.
+                    </p>
+
+                    <dl class="visit__details m-0">
+                        <div class="visit__row">
+                            <dt>Hours</dt>
+                            <dd>Mon – Thurs&ensp;9am – 5pm<br>Fri – Sun&ensp;9:30am – 8pm</dd>
+                        </div>
+                        <div class="visit__row">
+                            <dt>Address</dt>
+                            <dd>
+                                <a href="https://www.google.com/maps/search/?api=1&query=519+6th+Ave+S+%23110+Seattle+WA+98104" target="_blank" rel="noopener">519 6th Ave S #110,<br>Seattle, WA 98104</a>
+                                <a class="visit__directions" href="https://www.google.com/maps/search/?api=1&query=519+6th+Ave+S+%23110+Seattle+WA+98104" target="_blank" rel="noopener">Get directions</a>
+                            </dd>
+                        </div>
+                        <div class="visit__row">
+                            <dt>Phone</dt>
+                            <dd><a href="tel:+12067588075">(206) 758-8075</a></dd>
+                        </div>
+                        <div class="visit__row">
+                            <dt>Email</dt>
+                            <dd><a href="mailto:hello@jollidaze.com">hello@jollidaze.com</a></dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="col-lg-5 offset-lg-2 mt-5 mt-lg-0">
+                    <div class="visit__slot">
+                        <img src="images/storefront.jpg" alt="The Jollidaze storefront with its neon sign" class="visit__photo">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <span class="visit__anchor" id="visit"></span>
+</section>
+
+    
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+
 </body>
 </html>
