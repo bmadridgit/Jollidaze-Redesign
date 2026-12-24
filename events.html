@@ -9,40 +9,43 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-    <header class="hero hero--events">
-        <nav class="navbar navbar-expand-lg py-4" data-bs-theme="dark">
-            <div class="container-fluid px-5">
-                <button class="navbar-toggler ms-auto" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#mainNav"
-                        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+    <!-- nav bar -->
+    <div class="site-nav" data-theme="dark">
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      <a class="nav-logo" href="index.html">
+        <img class="cream" src="images/logo-cream.svg" alt="Jollidaze">
+        <img class="rust" src="images/logo-rust.svg" alt="Jollidaze">
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="holiday-cafe.html">Holiday Café</a>
+        <a href="menu.html">Menu</a>
+        <a href="events.html">Pop Ups</a>
+        <div class="nav-visit">
+          <p>519 6th Ave S #110<br>Seattle, WA 98104</p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=519+6th+Ave+S+%23110+Seattle+WA+98104" target="_blank" rel="noopener">Visit Us</a>
+        </div>
+      </nav>
+      <a class="nav-order" href="https://jollidaze.square.site/" target="_blank" rel="noopener">Order Online</a>
+    </div>
 
-                <div class="collapse navbar-collapse justify-content-end" id="mainNav">
-                    <ul class="navbar-nav align-items-lg-center gap-lg-4">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">Holiday Café</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">Menu</a></li>
-                        <li class="nav-item"><a class="nav-link" href="events.html">Pop Ups</a></li>
-                        <li class="nav-item"><a class="btn btn-rust" href="#">Order Online</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
+    <header class="hero hero--events" data-nav="dark">
+        <div class="nav-space"></div>
 
         <div class="container-fluid px-5 pb-5 hero__content">
-            <h1 class="events__title mb-0">Sharing <br> our Space</h1>
-            <p class="events__text mb-0">
+            <h1 class="events__title mb-0 rise">Sharing <br> our Space</h1>
+            <p class="events__text mb-0 rise" style="--d: 0.15s">
                 We started as a pop up so we know the struggle. Anyone starting up their passions or business, we’d love to have you in our space!
             </p>
         </div>
     </header>
 
-    <section class="bloom" id="bloom">
+    <section class="bloom" id="bloom" data-nav="light">
         <div class="bloom__stage">
             <div class="container-fluid px-5 h-100">
                 <div class="bloom__grid">
@@ -65,7 +68,7 @@
         </div>
     </section>
 
-    <section class="grow">
+    <section class="grow" data-nav="light">
         <div class="container-fluid px-5">
             <div class="divider"></div>
         </div>
@@ -97,7 +100,105 @@
         </div>
     </section>
 
+    <footer class="footer" data-nav="dark">
+
+        <div class="footer-content">
+    
+            <!-- brand -->
+            <div class="footer-brand">
+                <h2>Jollidaze</h2>
+    
+                <p>
+                    Vietnamese and Asian-owned cafe located in
+                    Chinatown district. We serve a variety of items
+                    including: Vietnamese coffee, specialized
+                    matcha drinks, + more.
+                </p>
+    
+                <a href="https://jollidaze.square.site/#most-popular" class="footer-button">Order Now</a>
+            </div>
+    
+            <!-- quick links -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+    
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="menu.html">Menu</a>
+                <a href="events.html">Pop Ups</a>
+                <a href="holiday-cafe.html">Holiday Café</a>
+            </div>
+    
+            <!-- contact us -->
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+    
+                <div class="contact-item">
+                    <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                    <a href="https://www.google.com/maps/place/jollidaze/data=!4m2!3m1!1s0x54906b87e1bbaffb:0xbb677a8844485752?sa=X&ved=1t:242&ictx=111"
+                        target="_blank" rel="noopener noreferrer">
+                        519 6th Ave S #110, Seattle, WA 98104
+                    </a>
+                </div>
+    
+                <div class="contact-item">
+                    <i class="bi bi-telephone" aria-hidden="true"></i>
+                    <a href="tel:+12067588075">(206) 758-8075</a>
+                </div>
+    
+                <div class="contact-item">
+                    <i class="bi bi-envelope" aria-hidden="true"></i>
+                    <a href="mailto:hello@jollidaze.com">
+                        hello@jollidaze.com
+                    </a>
+                </div>
+    
+                <div class="contact-item social-row">
+                    <span>Our Socials:</span>
+    
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/jollidaze"
+                            target="_blank" rel="noopener noreferrer"
+                            aria-label="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+    
+                        <a href="https://www.facebook.com/jollidazeseattle/"
+                            target="_blank" rel="noopener noreferrer"
+                            aria-label="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+    
+                        <a href="https://www.tiktok.com/@jollidaze"
+                            target="_blank" rel="noopener noreferrer"
+                            aria-label="TikTok">
+                            <i class="bi bi-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- hours -->
+            <div class="footer-column">
+                <h3>Hours</h3>
+    
+                <div class="hours-row">
+                    <p>Mon - Thurs 9am - 5pm</p>
+                    <p>Fri - Sun: 9:30am - 8pm</p>
+                </div>
+            </div>
+    
+        </div>
+    
+        <!-- footer bottom -->
+        <div class="footer-bottom">
+            <p>© 2026 Jollidaze. All rights reserved</p>
+        </div>
+    
+    </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/nav.js"></script>
 </body>
 </html>

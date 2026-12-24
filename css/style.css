@@ -1,124 +1,37 @@
-@font-face {
-  font-family: "Alte Haas Grotesk";
-  src: url("../fonts/AlteHaasGroteskRegular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+/* fonts, body and headings come from main.css */
 
-@font-face {
-  font-family: "Alte Haas Grotesk";
-  src: url("../fonts/AlteHaasGroteskBold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-body {
-  background: #F5EFE5;
-  font-family: "Alte Haas Grotesk", Helvetica, Arial, sans-serif;
-}
-
-h1, h2, h3 {
-  font-family: "Marcellus", Georgia, serif;
-  font-weight: 400;
-}
-
-/* general styling */
-* {
+/* general styling, bootstrap puts margins back on these so zero them */
+h1, h2, h3, h4, p, ul, figure {
   margin: 0;
+}
+
+h1, h2, h3, h4 {
+  line-height: normal;
+}
+
+ul {
   padding: 0;
-  box-sizing: border-box;
 }
 
 body {
-  background-color: #F5EFE5;
-  color: #333333;
-
-  font-family:
-      "Alte Haas Grotesk",
-      Helvetica,
-      sans-serif;
+  line-height: normal;
 }
 
 a {
   text-decoration: none;
 }
 
-/* nav bar */
-.navbar {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 24px;
-  padding: 35px 5%;
-}
-
-.navbar a {
-  color: #F5EFE5;
-  font-size: 16px;
-}
-
-.navbar a:hover {
-  opacity: 0.8;
-}
-
-/* order online button */
-.navbar .order-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  font-family: "Helvetica Neue", Helvetica, sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 40px;
-  letter-spacing: -0.04em;
-
-  color: #F5EFE5;
-  background-color: #973316;
-
-  padding: 0 10px;
-  border-radius: 4px;
-
-  text-decoration: none;
-  transition: background-color 0.3s ease;
-}
-
-/* hero content */
-.hero-content h1 {
-	font-family: "Marcellus", Georgia, serif;
-  font-size: 96px;
-  font-weight: 400;
-  line-height: 90px;
-  letter-spacing: -2px;
-  color: #F5EFE5;
-  margin: 0;
-}
-
-.hero-description {
-	max-width: 300px;
-}
-.hero-description p {
-  font-family: "Alte Haas Grotesk", Helvetica, Arial, sans-serif;
-	font-size: 14px;
-	line-height: 1.5;
-  letter-spacing: 0;
-  color: #F5EFE5;
-  margin: 0;
-}
-
 /* guiding values */
 .values {
-	background-color: #F5EFE5;
+	background-color: var(--color-cream);
 	padding: 75px 8% 95px;
 	text-align: center;
-	border-bottom: 1px solid #F5EFE5;
+	border-bottom: 1px solid var(--color-cream);
 }
 .section-label {
 	font-size: 16px;
 	font-weight: 700;
-	color: #582D19;
+	color: var(--color-brown);
 	letter-spacing: 1px;
 	margin-bottom: 65px;
 }
@@ -135,7 +48,7 @@ a {
 }
 .values-list .dot {
 	font-size: 20px;
-	color: #353433;
+	color: var(--color-brown);
 }
 
 /* career section */
@@ -145,10 +58,10 @@ a {
 	gap: 70px;
 	padding: 90px 7% 120px;
 	min-height: 720px;
-	background-color: #F5EFE5;
+	background-color: var(--color-cream);
 }
 .careers-header h2 {
-	color: #973316;
+	color: var(--color-rust);
 	font-size: 65px;
 	line-height: 1.1;
 }
@@ -167,7 +80,7 @@ a {
 }
 .careers-content p {
   font-family: "Alte Haas Grotesk", Helvetica, Arial, sans-serif;;
-  color: #582d19;
+  color: var(--color-brown);
 	font-size: 18px;
   font-weight: 400;
 	line-height: 22.5px;
@@ -176,8 +89,8 @@ a {
 }
 .apply-button {
 	display: inline-block;
-	background-color: #973316;
-	color: #F5EFE5;
+	background-color: var(--color-rust);
+	color: var(--color-cream);
 	font-size: 16px;
 	padding: 15px 24px;
 	margin-top: 10px;
@@ -185,7 +98,7 @@ a {
   border-radius: 4px;
 }
 .apply-button:hover {
-	background-color: #843C24;
+	background-color: var(--color-rust-dark);
 }
 .team-photo {
 	display: block;
@@ -198,23 +111,29 @@ a {
 /* footer */
 .footer {
 	background-color: #628980;
-	color: #F5EFE5;
+	color: var(--color-cream);
   width: 100%;
 }
 
 /* footer layout */
 .footer-content {
 	display: grid;
-	grid-template-columns:1.5fr 1fr 1.5fr 1.2fr;
-  align-items: start;
-  column-gap: 12px;
+	grid-template-columns: minmax(0, 320px) repeat(3, auto);
+justify-content: space-between;
+  column-gap: 48px;
   row-gap: 45px;
-	padding: 70px 5% 80px;
+	padding: 80px 5% 64px;
 	max-width: 1440px;
 	margin: 0 auto;
 }
 
 /* brand */
+
+.footer-brand h2,
+.footer-column h3 {
+	text-box: trim-start cap alphabetic;
+}
+
 .footer-brand h2 {
 	font-family:
     	"Alte Haas Grotesk";
@@ -225,14 +144,14 @@ a {
 .footer-brand p {
 	font-size: 16px;
 	line-height: 1.5;
-	max-width: 260px;
+	max-width: 320px;
 }
 .footer-button {
 	display: inline-block;
 	margin-top: 25px;
 	padding: 12px 18px;
 	background-color: #CE893C;
-	color: #F5EFE5;
+	color: var(--color-cream);
 	font-size: 12px;
   border-radius: 4px;
 	transition: background-color 0.3s ease;
@@ -249,14 +168,15 @@ a {
 	font-family: "Alte Haas Grotesk", Helvetica, Arial, sans-serif;;
 	font-size: 16px;
 	font-weight: 700;
-	margin-bottom: 0;
+	margin-bottom: 8px;
 }
 .footer-column > a {
 	display: block;
   font-family: "Alte Haas Grotesk", Helvetica, Arial, sans-serif;;
-	color: #F5EFE5;
+	color: var(--color-cream);
 	font-size: 14px;
   font-weight: 400;
+  line-height: 1.5;
 	margin-bottom: 0;
 	transition: opacity 0.3s ease;
 }
@@ -277,10 +197,11 @@ a {
 }
 .contact-item > i {
 	font-size: 15px;
+  line-height: 21px;
 	flex-shrink: 0;
 }
 .contact-item a {
-	color: #F5EFE5;
+	color: var(--color-cream);
   font-size: 14px;
   font-weight: 400;
 }
@@ -297,12 +218,13 @@ a {
 	display: flex;
 	align-items: center;
 	gap: 14px;
+  line-height: 1;
 }
 .social-icons a {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	color: #F5EFE5;
+	color: var(--color-cream);
 	transition:
     	transform 0.2s ease,
     	opacity 0.2s ease;
@@ -351,29 +273,6 @@ a {
 
 /* mobile */
 @media (max-width: 768px) {
-	.hero {
-    	min-height: 600px;
-	}
-	.navbar {
-    	justify-content: center;
-    	flex-wrap: wrap;
-    	gap: 14px;
-    	padding: 25px 16px;
-	}
-	.navbar a {
-    	font-size: 11px;
-	}
-	.hero-content {
-    	flex-direction: column;
-    	align-items: flex-start;
-    	gap: 25px;
-    	bottom: 35px;
-	}
-	.hero-content h1 {
-    	font-size: 96px;
-      line-height: 90px;
-      letter-spacing: -2px;
-	}
 	.values {
     	padding: 65px 20px;
 	}
@@ -421,26 +320,6 @@ a {
 	}
 }
 
-/* menu hero */
-.menu-hero .hero-content h1 {
-  font-family: "Marcellus", Georgia, serif;
-  font-size: 96px;
-  font-weight: 400;
-  line-height: 90px;
-  letter-spacing: -2px;
-}
-
-.menu-hero .hero-description {
-  width: 330px;
-}
-
-.menu-hero .hero-description p {
-  font-family: "Alte Haas Grotesk", Helvetica, Arial, sans-serif;;
-  font-size: 14px;
-  line-height: 1.5;
-  margin-bottom: 20px;
-}
-
 /* menu page */
 .menu-page {
   padding: 35px 6% 100px;
@@ -464,8 +343,8 @@ a {
   font-size: 14px;
   font-weight: 400;
   padding: 10px;
-  color: #973316;
-  border: 1px solid #973316;
+  color: var(--color-rust);
+  border: 1px solid var(--color-rust);
   border-radius: 20px;
   line-height: normal;
   white-space: nowrap;
@@ -473,8 +352,8 @@ a {
 }
 
 .menu-categories a:hover {
-  background-color: #973316;
-  color: #F5EFE5;
+  background-color: var(--color-rust);
+  color: var(--color-cream);
 }
 
 /* menu category sections */
@@ -495,7 +374,7 @@ a {
 /* category heading */
 .category-heading h2 {
   font-family: "Helvetica Neue", helvetica, sans-serif;
-  color: #973316;
+  color: var(--color-rust);
   font-size: 48px;
   font-weight: 550;
   line-height: 60px;
@@ -550,16 +429,20 @@ a {
 
 .item-heading h3 {
   font-family: "Helvetica Neue", Helvetica, sans-serif;
-  color: #000000;
+  color: var(--color-brown);
   font-size: 30px;
   font-weight: 500;
   line-height: 90px;
   letter-spacing: -0.6px;
 }
 
+.item-heading .order-button {
+  color: var(--color-brown);
+}
+
 .item-heading span {
   font-family: "Helvetica Neue", Helvetica, sans-serif;
-  color: #000000;
+  color: var(--color-brown);
   font-size: 16px;
   font-weight: 500;
   white-space: nowrap;
@@ -569,7 +452,7 @@ a {
 /* drink description */
 .menu-item p {
   font-family: "Helvetica Neue", Helvetica, sans-serif;
-  color: #582D19;
+  color: var(--color-brown);
   font-size: 20px;
   font-weight: 400;
   line-height: 1.2;
@@ -603,26 +486,6 @@ a {
 
 /* mobile */
 @media (max-width: 600px) {
-
-  .menu-hero .hero-content {
-      padding: 0 5% 35px;
-      gap: 20px;
-  }
-
-  .menu-hero .hero-content h1 {
-      font-size: 55px;
-      line-height: 0.95;
-  }
-
-  .menu-hero .hero-description {
-      max-width: 55%;
-      width: 220px;
-  }
-
-  .menu-hero .hero-description p {
-      font-size: 11px;
-  }
-
 
   /* menu page */
   .menu-page {
@@ -699,38 +562,10 @@ a {
   }
 }
 
-/* holiday heading */
-.gallery-hero-content h1 {
-  font-family: "Marcellus", Georgia, serif;
-  font-size: 96px;
-  font-weight: 400;
-  line-height: 90px;
-  letter-spacing: -2px;
-
-  color: #F5EFE5;
-
-  margin: 0;
-}
-
-/* hero caption */
-.gallery-hero-content p {
-  max-width: 290px;
-
-  font-family: "Alte Haas Grotesk", Helvetica, Arial, sans-serif;;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: 0;
-
-  color: #F5EFE5;
-
-  margin: 0;
-}
-
 /* gallery section */
 .gallery-section {
   width: 100%;
-  background-color: #973316;
+  background-color: #F5EFE5;
   padding: 140px 8% 160px;
   box-sizing: border-box;
 }
@@ -745,7 +580,7 @@ a {
 
   text-align: center;
 
-  color: #F5EFE5;
+  color: var(--color-rust);
 
   margin: 0 0 110px;
 }
@@ -845,22 +680,23 @@ a {
 
 /* faq section */
 .gallery-faq {
-  background-color: #F5EFE5;
+  background-color: var(--color-cream);
 
-  padding: 120px 8% 150px;
+  padding: 60px 8% 150px;
 
-  color: #582D19;
+  color: var(--color-brown);
 }
 
 /* faq main heading */
 .gallery-faq h3 {
   font-family: "Alte Haas Grotesk", Helvetica, Arial, sans-serif;;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 48px;
-  letter-spacing: 1.12px;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
 
-  color: #582D19;
+  color: var(--color-brown);
 
   margin: 0 0 35px;
   padding-bottom: 20px;
@@ -877,6 +713,13 @@ a {
   gap: 35px;
 }
 
+/* question and answer share the grid rows so every answer sits level */
+.faq-item {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+
 /* faq questions */
 .faq-item h4 {
   font-family: "Marcellus", Georgia, serif;
@@ -885,9 +728,9 @@ a {
   line-height: 24px;
   letter-spacing: -0.96px;
 
-  color: #973316;
+  color: var(--color-rust);
 
-  margin: 0 0 25px;
+  margin: 0 0 35px;
 }
 
 /* faq descriptions */
@@ -898,7 +741,7 @@ a {
   line-height: 18px;
   letter-spacing: 0;
 
-  color: #582D19;
+  color: var(--color-brown);
 
   margin: 0;
 }
@@ -906,20 +749,6 @@ a {
 
 /* tablet */
 @media (max-width: 900px) {
-
-  .gallery-hero {
-      min-height: 550px;
-  }
-
-  .gallery-hero-content h1 {
-      font-size: 72px;
-      line-height: 70px;
-  }
-
-  .gallery-hero-content p {
-      max-width: 250px;
-      font-size: 16px;
-  }
 
   .gallery-grid {
       grid-template-rows: repeat(6, 150px);
@@ -931,31 +760,15 @@ a {
       gap: 35px 25px;
   }
 
+  .faq-item h4 {
+      margin-bottom: 0;
+  }
+
 }
 
 
 /* mobile */
 @media (max-width: 600px) {
-
-  .gallery-hero-content {
-      flex-direction: column;
-      align-items: flex-start;
-
-      gap: 20px;
-
-      padding: 0 6% 30px;
-  }
-
-  .gallery-hero-content h1 {
-      font-size: 60px;
-      line-height: 58px;
-  }
-
-  .gallery-hero-content p {
-      max-width: 250px;
-      font-size: 15px;
-  }
-
 
   /* gallery */
   .gallery-section {
@@ -998,7 +811,6 @@ a {
   }
 
   .gallery-faq h3 {
-      font-size: 14px;
       line-height: 30px;
   }
 
@@ -1019,25 +831,21 @@ a {
 
 }
 
-/* hero structure */
-.hero,
+/* hero structure, same as the home page hero */
+.jobs-hero,
 .menu-hero,
 .gallery-hero {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  min-height: 700px;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  color: #F5EFE5;
+  color: var(--color-cream);
 }
 
 /* job hero linear */
-.hero {
+.jobs-hero {
   background-image:
     linear-gradient(
       to bottom,
@@ -1053,83 +861,50 @@ a {
 /* menu hero linear */
 .menu-hero {
   background-image:
-    linear-gradient(
-      to bottom,
-      rgba(52, 45, 41, 0.75) 0%,
-      rgba(52, 45, 41, 0.35) 18%,
-      rgba(52, 45, 41, 0.10) 40%,
-      rgba(52, 45, 41, 0.45) 70%,
-      rgba(52, 45, 41, 0.75) 100%
-    ),
-    url("../imgs/menu_hero.png");
+    url("../imgs/menu-hero.jpg");
 }
 
-/* holiday cafe hero linear */
+/* holiday cafe hero */
 .gallery-hero {
   background-image:
-    linear-gradient(
-      to bottom,
-      rgba(52, 45, 41, 0.75) 0%,
-      rgba(52, 45, 41, 0.35) 18%,
-      rgba(52, 45, 41, 0.10) 40%,
-      rgba(52, 45, 41, 0.45) 70%,
-      rgba(52, 45, 41, 0.75) 100%
-    ),
-    url("../imgs/holiday_hero.png");
+    url("../imgs/holiday_hero.jpg");
 }
 
-/* nav bar spacing */
-.hero .navbar,
-.menu-hero .navbar,
-.gallery-hero .navbar {
-  padding: 35px 7%;
-}
-
-/* jobs and gallery hero content */
+/* hero content, headline left and paragraph right */
 .hero-content,
 .gallery-hero-content {
-  position: absolute;
-  left: 7%;
-  right: 7%;
-  bottom: 45px;
-  width: 86%;
+  flex-grow: 1;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 40px;
+  gap: 3rem;
+  padding: 0 3rem 3rem;
 }
 
-/* menu hero content */
-.menu-hero .hero-content {
-  position: absolute;
-  left: 7%;
-  right: 7%;
-  bottom: 45px;
-  width: 86%;
-  padding: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 40px;
+.hero-content h1,
+.gallery-hero-content h1 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-cream);
+}
+
+.hero-description p,
+.gallery-hero-content p {
+  max-width: 48ch;
+  font-family: "Alte Haas Grotesk", Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: var(--body-leading);
+  color: var(--color-cream);
 }
 
 /* mobile */
-@media (max-width: 600px) {
-  .hero,
-  .menu-hero,
-  .gallery-hero {
-    min-height: 600px;
-  }
-
+@media (max-width: 767.98px) {
   .hero-content,
-  .menu-hero .hero-content,
   .gallery-hero-content {
-    left: 6%;
-    right: 6%;
-    bottom: 35px;
-    width: 88%;
     flex-direction: column;
     align-items: flex-start;
-    gap: 25px;
+    justify-content: flex-end;
+    gap: 1.5rem;
   }
 }

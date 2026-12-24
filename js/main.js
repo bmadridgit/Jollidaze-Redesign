@@ -91,14 +91,14 @@ scene("holiday", (section) => {
     });
 
     // photos
-    const t = easeOut(clamp((p - 0.3) / 0.3, 0, 1));
+    const t = easeOut(clamp((p - 0.2) / 0.35, 0, 1));
     photos.forEach(({ el }) => {
       el.style.opacity = t;
       el.style.transform = `translateY(${(1 - t) * 2 * vh}px)`;
     });
 
     // gallery link
-    if (link) link.style.opacity = clamp((p - 0.7) / 0.15, 0, 1);
+    if (link) link.style.opacity = clamp((p - 0.35) / 0.3, 0, 1);
   };
 }, 0.4);
 
@@ -224,3 +224,38 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   window.addEventListener("resize", onScroll);
   update();
 })();
+
+const nav = document.querySelector(".site-nav");
+const menuBtn = document.querySelector(".menu-btn");
+const sections = document.querySelectorAll("[data-nav]");
+
+// nav color
+function updateNav() {
+  const top = sections.length ? sections[0].getBoundingClientRect().top : -window.scrollY;
+  nav.classList.toggle("scrolled", top < -40);
+  sections.forEach((section) => {
+    const box = section.getBoundingClientRect();
+    if (box.top <= 42 && box.bottom > 42) nav.dataset.theme = section.dataset.nav;
+  });
+  if (nav.classList.contains("open")) nav.dataset.theme = "light";
+}
+
+// open and close
+function toggleMenu(open) {
+  nav.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", open);
+  updateNav();
+}
+
+menuBtn.addEventListener("click", () => {
+  nav.classList.add("sliding");
+  toggleMenu(!nav.classList.contains("open"));
+});
+window.addEventListener("keydown", (event) => event.key === "Escape" && toggleMenu(false));
+window.addEventListener("resize", () => {
+  nav.classList.remove("sliding");
+  if (window.innerWidth > 900) toggleMenu(false);
+  updateNav();
+});
+document.addEventListener("scroll", updateNav, { capture: true, passive: true });
+updateNav();
