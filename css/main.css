@@ -183,7 +183,7 @@ h1, h2, h3 {
   align-items: center;
   justify-content: center;
   min-height: max(100vh, 680px);
-  padding: 128px 24px 100px;
+  padding: 128px 24px 150px;
   color: #f4efe7;
   text-align: center;
 }
@@ -206,7 +206,7 @@ h1, h2, h3 {
 .view-menu { margin: 26px 0 0; }
 
 .view-menu .btn {
-  padding: 8px 31px;
+  padding: 8px 24px;
   font-size: 17px;
 }
 
