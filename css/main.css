@@ -33,6 +33,7 @@
   --space-title: 1rem;
   --space-button: 2rem;
   --section-gap: clamp(6rem, 9vw, 8rem);
+  --page-margin: max(5vw, 3rem);
 }
 
 /* general styling */
@@ -491,6 +492,9 @@ h1, h2, h3 {
   .holiday__link { top: 86%; }
 }
 
+/* faq, the grid already spaces question and answer */
+.gallery-faq .faq-item h4 { margin-bottom: 0; }
+
 /* faq, one column on phones and tablets */
 @media (max-width: 900px) {
   .gallery-faq .faq-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -532,6 +536,12 @@ header .gallery-hero-content p {
   text-align: left;
   color: var(--color-cream);
 }
+
+/* holiday page, hero text and sections use the page margin */
+header .gallery-hero-content { padding-inline: var(--page-margin); }
+header .gallery-hero-content p { margin-right: 0; }
+body .gallery-section,
+body .gallery-faq { padding-inline: var(--page-margin); }
 
 @media (max-width: 767px) {
   .hero--events .hero__content {
@@ -1250,9 +1260,7 @@ header .gallery-hero-content p {
   align-items: start;
   column-gap: 48px;
   row-gap: 45px;
-  padding: 80px 5% 64px;
-  max-width: 1440px;
-  margin: 0 auto;
+  padding: 80px var(--page-margin) 64px;
 }
 
 /* wordmark and column headings start on the same cap line */
@@ -1373,11 +1381,10 @@ header .gallery-hero-content p {
 /* footer bottom */
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.3);
-  padding: 22px 5%;
+  padding: 22px var(--page-margin);
 }
 .footer-bottom p {
-  max-width: 1440px;
-  margin: 0 auto;
+  margin: 0;
   font-size: 11px;
 }
 
@@ -1395,11 +1402,11 @@ header .gallery-hero-content p {
   .footer-content {
     grid-template-columns: 1fr;
     gap: 40px;
-    padding: 56px 7% 48px;
+    padding: 56px var(--page-margin) 48px;
   }
   .footer-brand h2 { font-size: 28px; }
   .hours-row { max-width: 280px; }
-  .footer-bottom { padding: 20px 7%; }
+  .footer-bottom { padding: 20px var(--page-margin); }
 }
 
 /* announcement bar */
