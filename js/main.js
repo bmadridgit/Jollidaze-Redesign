@@ -67,41 +67,6 @@ function lanternScene(id, contentSelector) {
 lanternScene("mission", ".mission__content");
 lanternScene("lift", ".lift__text");
 
-// holiday section
-scene("holiday", (section) => {
-  const lines = [...section.querySelectorAll(".holiday__line > span")];
-  const link = section.querySelector(".holiday__link");
-  const photos = [...section.querySelectorAll(".holiday__photo")].map((el) => ({
-    el,
-    fx: parseFloat(el.dataset.fx),
-    fy: parseFloat(el.dataset.fy),
-    rot: parseFloat(el.dataset.rot),
-    start: parseFloat(el.dataset.start),
-    drift: parseFloat(el.dataset.drift || 0),
-  }));
-
-  return (p, stage) => {
-    const vw = window.innerWidth / 100;
-    const vh = stage.clientHeight / 100;
-
-    // headline
-    lines.forEach((line, i) => {
-      const t = easeOut(clamp((p - i * 0.06) / 0.2, 0, 1));
-      line.style.transform = `translateY(${(1 - t) * 110}%)`;
-    });
-
-    // photos
-    const t = easeOut(clamp((p - 0.2) / 0.35, 0, 1));
-    photos.forEach(({ el }) => {
-      el.style.opacity = t;
-      el.style.transform = `translateY(${(1 - t) * 2 * vh}px)`;
-    });
-
-    // gallery link
-    if (link) link.style.opacity = clamp((p - 0.35) / 0.3, 0, 1);
-  };
-}, 0.4);
-
 // visit section
 const visitPinned = window.matchMedia("(min-width: 992px) and (prefers-reduced-motion: no-preference)");
 
@@ -224,38 +189,3 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   window.addEventListener("resize", onScroll);
   update();
 })();
-
-const nav = document.querySelector(".site-nav");
-const menuBtn = document.querySelector(".menu-btn");
-const sections = document.querySelectorAll("[data-nav]");
-
-// nav color
-function updateNav() {
-  const top = sections.length ? sections[0].getBoundingClientRect().top : -window.scrollY;
-  nav.classList.toggle("scrolled", top < -40);
-  sections.forEach((section) => {
-    const box = section.getBoundingClientRect();
-    if (box.top <= 42 && box.bottom > 42) nav.dataset.theme = section.dataset.nav;
-  });
-  if (nav.classList.contains("open")) nav.dataset.theme = "light";
-}
-
-// open and close
-function toggleMenu(open) {
-  nav.classList.toggle("open", open);
-  menuBtn.setAttribute("aria-expanded", open);
-  updateNav();
-}
-
-menuBtn.addEventListener("click", () => {
-  nav.classList.add("sliding");
-  toggleMenu(!nav.classList.contains("open"));
-});
-window.addEventListener("keydown", (event) => event.key === "Escape" && toggleMenu(false));
-window.addEventListener("resize", () => {
-  nav.classList.remove("sliding");
-  if (window.innerWidth > 900) toggleMenu(false);
-  updateNav();
-});
-document.addEventListener("scroll", updateNav, { capture: true, passive: true });
-updateNav();
