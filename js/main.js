@@ -49,6 +49,7 @@ function lanternScene(id, contentSelector) {
 
     return (p, stage) => {
       const vh = stage.clientHeight;
+      if (!vh) return;
 
       lanterns.forEach(({ el, speed, rot }) => {
         const y = vh * 0.9 - p * speed * vh * 1.75;

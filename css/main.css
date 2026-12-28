@@ -417,6 +417,12 @@ h1, h2, h3 {
   .mission { margin-top: 0; }
 }
 
+/* no lantern scene on phones */
+@media (max-width: 767px) {
+  .lift { display: none; }
+  .mission { margin-top: 0; }
+}
+
 /* holiday section */
 .holiday {
   background: var(--color-rust);
@@ -483,6 +489,13 @@ h1, h2, h3 {
   .holiday__photo { width: calc(var(--w) * 1.7); }
   .holiday__title { font-size: 12vw; }
   .holiday__link { top: 86%; }
+}
+
+/* faq, one column on phones */
+@media (max-width: 600px) {
+  .gallery-faq .faq-grid { grid-template-columns: 1fr; gap: 40px; }
+  .gallery-faq .faq-item { display: block; grid-row: auto; }
+  .gallery-faq .faq-item h4 { margin-bottom: 12px; }
 }
 
 /* events hero */
